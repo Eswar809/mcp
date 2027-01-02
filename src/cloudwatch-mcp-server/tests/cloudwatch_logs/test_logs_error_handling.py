@@ -79,6 +79,8 @@ class TestParameterValidation:
             timestamp = tools._convert_time_to_timestamp('2023-01-01T00:00:00+00:00')
             assert isinstance(timestamp, int)
             assert timestamp > 0
+            assert tools._convert_time_to_timestamp('2023-01-01T00:00:00Z') == timestamp
+            assert tools._convert_time_to_timestamp('2023-01-01T05:30:00+05:30') == timestamp
 
     def test_build_logs_query_params(self):
         """Test building logs query parameters."""

@@ -17,7 +17,7 @@
 import asyncio
 import datetime
 from awslabs.cloudwatch_mcp_server.aws_common import get_aws_client
-from awslabs.cloudwatch_mcp_server.common import remove_null_values
+from awslabs.cloudwatch_mcp_server.common import parse_iso8601_timestamp, remove_null_values
 from botocore.exceptions import ClientError
 from loguru import logger
 from mcp.server.mcpserver import Context
@@ -136,7 +136,7 @@ def _convert_time(time_str: str) -> int:
         ValueError: If time_str is not a valid ISO 8601 timestamp.
     """
     try:
-        return int(datetime.datetime.fromisoformat(time_str).timestamp())
+        return int(parse_iso8601_timestamp(time_str).timestamp())
     except (ValueError, AttributeError, TypeError) as e:
         raise ValueError(
             f"Invalid ISO 8601 timestamp '{time_str}'. "

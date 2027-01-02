@@ -567,6 +567,7 @@ class TestConvertTime:
     def test_valid_iso(self):
         """Valid ISO 8601 string converts correctly."""
         assert _convert_time('2025-01-01T00:00:00+00:00') == 1735689600
+        assert _convert_time('2025-01-01T00:00:00.000Z') == 1735689600
 
     def test_invalid_string(self):
         """Invalid string raises ValueError."""
